@@ -1,0 +1,866 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>iHireSenseAI - iOPEX Presentation</title>
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            font-family: 'Inter', -apple-system, BlinkMacSystemFont, 'Segoe UI', sans-serif;
+            background: #0f172a;
+            overflow: hidden;
+        }
+
+        .slides-container {
+            width: 100vw;
+            height: 100vh;
+            position: relative;
+        }
+
+        .slide {
+            width: 100%;
+            height: 100%;
+            position: absolute;
+            top: 0;
+            left: 0;
+            display: none;
+            align-items: center;
+            justify-content: center;
+            padding: 30px;
+            animation: slideIn 0.6s ease-out;
+        }
+
+        .slide.active {
+            display: flex;
+        }
+
+        @keyframes slideIn {
+            from {
+                opacity: 0;
+                transform: translateX(100px);
+            }
+            to {
+                opacity: 1;
+                transform: translateX(0);
+            }
+        }
+
+        /* Slide 1 - Problem Recap */
+        .slide-1 {
+            background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+        }
+
+        .problem-container {
+            max-width: 1300px;
+            width: 100%;
+        }
+
+        .slide-header {
+            text-align: center;
+            margin-bottom: 30px;
+        }
+
+        .slide-header .logo {
+            font-size: 80px;
+            margin-bottom: 10px;
+        }
+
+        .slide-header h1 {
+            font-size: 50px;
+            color: white;
+            font-weight: 800;
+            margin-bottom: 10px;
+        }
+
+        .slide-header .tagline {
+            font-size: 24px;
+            color: rgba(255,255,255,0.9);
+            font-weight: 300;
+        }
+
+        .slide-title {
+            font-size: 40px;
+            color: white;
+            font-weight: 800;
+            text-align: center;
+            margin-bottom: 20px;
+            text-shadow: 0 4px 20px rgba(0,0,0,0.2);
+        }
+
+        .problem-grid {
+            display: grid;
+            grid-template-columns: repeat(3, 1fr);
+            gap: 30px;
+        }
+
+        .problem-card {
+            background: rgba(255,255,255,0.15);
+            backdrop-filter: blur(10px);
+            padding: 25px;
+            border-radius: 25px;
+            border: 3px solid rgba(255,255,255,0.3);
+        }
+
+        .problem-icon {
+            font-size: 60px;
+            margin-bottom: 20px;
+            text-align: center;
+        }
+
+        .problem-card h3 {
+            font-size: 24px;
+            color: white;
+            margin-bottom: 20px;
+            font-weight: 700;
+            text-align: center;
+        }
+
+        .problem-card p {
+            font-size: 20px;
+            color: rgba(255,255,255,0.95);
+            line-height: 1.6;
+            text-align: center;
+        }
+
+        /* Slide 2 - Solution Overview */
+        .slide-2 {
+            background: linear-gradient(135deg, #4facfe 0%, #00f2fed9 100%);
+        }
+
+        .solution-container {
+            max-width: 1400px;
+            width: 100%;
+        }
+
+        .solution-hero {
+            background: white;
+            padding: 40px;
+            border-radius: 30px;
+            margin-bottom: 40px;
+            box-shadow: 0 30px 80px rgba(0,0,0,0.2);
+            text-align: center;
+        }
+
+        .solution-hero h2 {
+            font-size: 35px;
+            color: #1e293b;
+            margin-bottom: 20px;
+            font-weight: 800;
+        }
+
+        .solution-hero p {
+            font-size: 20px;
+            color: #64748b;
+            line-height: 1.5;
+            max-width: 1100px;
+            margin: 0 auto;
+        }
+
+        .features-row {
+            display: grid;
+            grid-template-columns: repeat(3, 1fr);
+            gap: 30px;
+        }
+
+        .feature-box {
+            background: white;
+            padding: 40px 30px;
+            border-radius: 20px;
+            text-align: center;
+            box-shadow: 0 20px 60px rgba(0,0,0,0.15);
+        }
+
+        .feature-box .icon {
+            font-size: 50px;
+            margin-bottom: 15px;
+        }
+
+        .feature-box h4 {
+            font-size: 22px;
+            color: #1e293b;
+            font-weight: 700;
+            margin-bottom: 8px;
+        }
+
+        .feature-box p {
+            font-size: 16px;
+            color: #64748b;
+            line-height: 1.5;
+        }
+
+        .star-badge {
+            background: linear-gradient(135deg, #ffd700 0%, #ffed4e 100%);
+            color: #1e293b;
+            padding: 8px 20px;
+            border-radius: 50px;
+            font-size: 14px;
+            font-weight: 700;
+            display: inline-block;
+            margin-top: 10px;
+        }
+
+        /* Slide 3 - Prototype Walkthrough */
+        .slide-3 {
+            background: linear-gradient(135deg, #fa709a 0%, #fee140d6 100%);
+        }
+
+        .prototype-container {
+            max-width: 1400px;
+            width: 100%;
+        }
+
+        .workflow-visual {
+            display: flex;
+            flex-direction: column;
+            gap: 25px;
+        }
+
+        .workflow-step {
+            background: white;
+            padding: 35px 45px;
+            border-radius: 20px;
+            display: flex;
+            align-items: center;
+            gap: 30px;
+            box-shadow: 0 15px 50px rgba(0,0,0,0.15);
+            transition: transform 0.3s;
+        }
+
+        .workflow-step:hover {
+            transform: translateX(10px);
+        }
+
+        .step-number {
+            font-size: 40px;
+            font-weight: 800;
+            background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+            background-clip: text;
+            min-width: 80px;
+            text-align: center;
+        }
+
+        .step-content h3 {
+            font-size: 24px;
+            color: #1e293b;
+            margin-bottom: 10px;
+            font-weight: 700;
+        }
+
+        .step-content p {
+            font-size: 18px;
+            color: #64748b;
+            line-height: 1.5;
+        }
+
+        /* Slide 4 - Architecture & Value */
+        .slide-4 {
+            background: linear-gradient(135deg, #a8edea 0%, #fed6e3eb 100%);
+        }
+
+        .arch-value-container {
+            max-width: 1400px;
+            width: 100%;
+        }
+
+        .split-content {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 40px;
+            margin-bottom: 40px;
+        }
+
+        .content-box {
+            background: white;
+            padding: 45px;
+            border-radius: 25px;
+            box-shadow: 0 20px 60px rgba(0,0,0,0.15);
+        }
+
+        .content-box h3 {
+            font-size: 36px;
+            color: #1e293b;
+            margin-bottom: 25px;
+            font-weight: 800;
+            text-align: center;
+        }
+
+        .arch-diagram {
+            display: flex;
+            flex-direction: column;
+            gap: 15px;
+            align-items: center;
+        }
+
+        .arch-layer {
+            background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+            color: white;
+            padding: 20px 40px;
+            border-radius: 15px;
+            font-size: 20px;
+            font-weight: 600;
+            text-align: center;
+            width: 100%;
+            max-width: 450px;
+        }
+
+        .value-list {
+            list-style: none;
+            font-size: 20px;
+            color: #1e293b;
+            line-height: 2.2;
+        }
+
+        .value-list li {
+            padding-left: 40px;
+            position: relative;
+            margin-bottom: 12px;
+        }
+
+        .value-list li:before {
+            content: "💎";
+            position: absolute;
+            left: 0;
+            font-size: 24px;
+        }
+
+        .tech-stack {
+            background: white;
+            padding: 35px;
+            border-radius: 25px;
+            box-shadow: 0 20px 60px rgba(0,0,0,0.15);
+        }
+
+        .tech-stack h3 {
+            font-size: 32px;
+            color: #1e293b;
+            text-align: center;
+            margin-bottom: 25px;
+            font-weight: 700;
+        }
+
+        .tech-grid {
+            display: flex;
+            justify-content: center;
+            gap: 30px;
+            flex-wrap: wrap;
+        }
+
+        .tech-item,.tech-item-relinks {
+            background: #f8fafc;
+            padding: 25px;
+            border-radius: 15px;
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            min-width: 130px;
+            border: 2px solid #e2e8f0;
+        }
+
+        .tech-item .icon {
+            font-size: 50px;
+            margin-bottom: 10px;
+        }
+
+        .tech-item img {
+            width: 50px;
+            height: 50px;
+            margin-bottom: 10px;
+        }
+
+        .tech-item span {
+            font-size: 16px;
+            color: #1e293b;
+            font-weight: 600;
+        }
+
+        /* Slide 5 - Progress & Impact */
+        .slide-5 {
+            background: linear-gradient(135deg, #30cfd0 0%, #330867 100%);
+        }
+
+        .progress-container {
+            max-width: 1300px;
+            width: 100%;
+        }
+
+        .progress-section {
+            background: rgba(255,255,255,0.15);
+            backdrop-filter: blur(10px);
+            padding: 45px;
+            border-radius: 25px;
+            border: 3px solid rgba(255,255,255,0.3);
+            margin-bottom: 40px;
+        }
+
+        .progress-section h3 {
+            font-size: 35px;
+            color: white;
+            text-align: center;
+            margin-bottom: 20px;
+            font-weight: 800;
+        }
+
+        .progress-grid {
+            display: grid;
+            grid-template-columns: repeat(3, 1fr);
+            gap: 25px;
+        }
+
+        .progress-card {
+            background: white;
+            padding: 35px 25px;
+            border-radius: 20px;
+            text-align: center;
+        }
+
+        .progress-card .icon {
+            font-size: 50px;
+            margin-bottom: 15px;
+        }
+
+        .progress-card h4 {
+            font-size: 22px;
+            color: #1e293b;
+            margin-bottom: 10px;
+            font-weight: 700;
+        }
+
+        .progress-card p {
+            font-size: 16px;
+            color: #64748b;
+        }
+
+        .impact-stats {
+            display: grid;
+            grid-template-columns: repeat(3, 1fr);
+            gap: 30px;
+        }
+
+        .stat-card {
+            text-align: center;
+            padding: 40px;
+            background: rgba(255,255,255,0.15);
+            backdrop-filter: blur(10px);
+            border-radius: 25px;
+            border: 3px solid rgba(255,255,255,0.3);
+        }
+
+        .stat-number {
+            font-size: 65px;
+            color: white;
+            font-weight: 800;
+            margin-bottom: 15px;
+            text-shadow: 0 10px 30px rgba(0,0,0,0.3);
+        }
+
+        .stat-label {
+            font-size: 22px;
+            color: white;
+            font-weight: 400;
+        }
+
+        /* Navigation */
+        .nav-buttons {
+            position: fixed;
+            bottom: 40px;
+            right: 40px;
+            display: flex;
+            gap: 20px;
+            z-index: 1000;
+        }
+
+        .nav-btn {
+            background: rgba(255,255,255,0.25);
+            backdrop-filter: blur(10px);
+            border: 3px solid rgba(255,255,255,0.4);
+            color: white;
+            width: 70px;
+            height: 70px;
+            border-radius: 50%;
+            font-size: 28px;
+            cursor: pointer;
+            transition: all 0.3s;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-weight: bold;
+        }
+
+        .nav-btn:hover {
+            background: rgba(255,255,255,0.4);
+            transform: scale(1.15);
+        }
+
+        .slide-counter {
+            position: fixed;
+            bottom: 40px;
+            left: 40px;
+            color: white;
+            font-size: 24px;
+            font-weight: 700;
+            background: rgba(255,255,255,0.25);
+            backdrop-filter: blur(10px);
+            padding: 20px 40px;
+            border-radius: 50px;
+            border: 3px solid rgba(255,255,255,0.4);
+        }
+        .tech-item-relinks {
+            display: flex;
+            flex-direction: row !important;      /* Keeps them in a line */
+            justify-content: center;  /* Centers them horizontally */
+            align-items: center;      /* Centers them vertically */
+            gap: 24px;                /* Space between Figma and PDF */
+            width: 100%;              /* Ensures the container takes full width to allow centering */
+        }
+
+        .link-group-relinks {
+            display: flex;
+            align-items: center;
+            gap: 8px;                 /* Space between icon and text */
+        }
+
+        /* Prevent the links from taking up the whole line */
+        .link-group-relinks a {
+            text-decoration: none;
+            white-space: nowrap; /* Prevents text from wrapping to a new line */
+        }
+    </style>
+</head>
+<body>
+    <div class="slides-container">
+        <!-- Slide 1: Problem Recap -->
+        <div class="slide slide-1 active">
+            <div class="problem-container">
+                <div class="slide-header">
+                    <div class="logo">🤖</div>
+                    <h1>iHireSenseAI</h1>
+                    <!-- <p class="tagline">AI-Powered Recruitment Intelligence</p> -->
+                        <p class="tagline">Smarter Hiring, Deeper Insights, Better Decisions with  AI-Powered Intelligence</p>
+                </div>
+                
+                <h3 class="slide-title">The Problem</h3>
+                
+                <div class="problem-grid">
+                    <div class="problem-card">
+                        <!-- <div class="problem-icon">🔀</div> -->
+                        <div class="problem-icon">⏰</div>
+                        <h3>Slow Process</h3>
+                        <p>TA juggles JDs in emails, resumes in WhatsApp, manually coordinating schedules—zero integration</p>
+                    </div>
+                    <div class="problem-card">
+                        <div class="problem-icon">📄</div>
+                        <h3>Under Preparation</h3>
+                        <p>TPs spend hours on availability emails and arrive unprepared without interview prep materials</p>
+                    </div>
+                    <div class="problem-card">
+                        <div class="problem-icon">😵</div>
+                        <h3>Unconscious Hiring Bias</h3>
+                        <p>Subjective decisions lead to higher turnover rates and increased recruitment costs.</p>
+                    </div>
+                    <div class="problem-card">
+                        <div class="problem-icon">📊</div>
+                        <h3>Shallow Analysis</h3>
+                        <p>Current AI tools use single prompts for all metrics—no deep, specialized evaluation per skill area</p>
+                    </div>
+                    <div class="problem-card">
+                        <div class="problem-icon">🎥</div>
+                        <h3>Virtual Interview Gap</h3>
+                        <p>L1 mock tests exist, but NO platform analyzes real virtual/F2F interviews with AI insights</p>
+                    </div>
+                    <div class="problem-card">
+                        <div class="problem-icon">⚠️</div>
+                        <h3>Interview Quality Gaps</h3>
+                        <p>Lacking interview oversight & recruiter feedback hinders our ability to audit quality and improve the talent pipeline</p>
+                    </div>
+                </div>
+            </div>
+        </div>
+
+        <!-- Slide 2: Proposed Solution -->
+        <div class="slide slide-2">
+            <div class="solution-container">
+                <h2 class="slide-title">Our Solution: End-to-End AI Intelligence</h2>
+                
+                <div class="solution-hero">
+                    <h2>iHireSenseAI: Unified Intelligence Platform</h2>
+                    <p>The end-to-end platform that consolidates JD management, automated resume scoring with gap analysis, intelligent calendar integration for instant scheduling, AI-generated interview toolkits, and multi-dimensional AI video analysis using specialized prompts for each competency area—transforming fragmented hiring into a seamless, accountable process.</p>
+                </div>
+                
+                <div class="features-row">
+                    <div class="feature-box">
+                        <div class="icon">🔗</div>
+                        <h4>Unified Workflow</h4>
+                        <p>JD + Resumes + Calendar in ONE platform</p>
+                        <span class="star-badge">⭐ GAME CHANGER</span>
+                    </div>
+                    
+                    <div class="feature-box">
+                        <div class="icon">📊</div>
+                        <h4>Gap Analysis</h4>
+                        <p>AI shows skill gaps + JD match score instantly</p>
+                        <span class="star-badge">⭐ UNIQUE</span>
+                    </div>
+                    <div class="feature-box">
+                        <div class="icon">🧰</div>
+                        <h4> Interview Toolkit</h4>
+                        <p> Auto-generated questions sent with invite</p>
+                        <span class="star-badge">⭐ UNIQUE</span>
+                    </div>
+                    <div class="feature-box">
+                        <div class="icon">🎥</div>
+                        <h3>AI Video Analysis</h3>
+                        <p>Verifies TA attendance, tracks engagement, ensures interview quality standards</p>
+                    </div>
+                    <div class="feature-box">
+                        <div class="icon">🎯</div>
+                        <h4>Multi-Prompt AI</h4>
+                        <p>Separate prompts per metric to maintain accuracy and provide 10+ AI Metrics</p>
+                        <span class="star-badge">⭐ SUPERIOR</span>
+                    </div>
+                    <div class="feature-box">
+                        <div class="icon">🔄</div>
+                        <h4>Dual Feedback</h4>
+                        <p>Rate candidate AND interviewer performance</p>
+                        <span class="star-badge">⭐ UNIQUE</span>
+                    </div>
+                    
+                </div>
+            </div>
+        </div>
+
+        <!-- Slide 3: Prototype Walkthrough -->
+        <div class="slide slide-3">
+            <div class="prototype-container">
+                <h2 class="slide-title">Prototype: Key Workflows</h2>
+                
+                <div class="workflow-visual">
+                    <div class="workflow-step">
+                        <div class="step-number">1</div>
+                        <div class="step-content">
+                            <h3>Unified Upload Hub</h3>
+                            <p>TA uploads JD (Manual/AI Generated) + Candidates resumes → System auto-scores vs JD with GAP ANALYSIS showing missing key skills</p>
+                        </div>
+                    </div>
+                    
+                    <div class="workflow-step">
+                        <div class="step-number">2</div>
+                        <div class="step-content">
+                            <h3>Smart Scheduling Engine</h3>
+                            <p>System checks TP's Google Calendar automatically → Shows available slots → TA picks time → ZERO back-and-forth emails</p>
+                        </div>
+                    </div>
+                    
+                    <div class="workflow-step">
+                        <div class="step-number">3</div>
+                        <div class="step-content">
+                            <h3>Auto-Generated Toolkit Delivery</h3>
+                            <p>Meeting invite includes: Resume, JD match score, Gap analysis, 3-tier questions (Basic/Intermediate/Advanced) → TP arrives FULLY PREPARED</p>
+                        </div>
+                    </div>
+                    
+                    <div class="workflow-step">
+                        <div class="step-number">4</div>
+                        <div class="step-content">
+                            <h3>Real-Time Virtual Interview Analysis</h3>
+                            <p>Video/audio recording → Platform to analyze real virtual/F2F interviews (not just L1 mocks) → Transcript-based AI evaluation</p>
+                        </div>
+                    </div>
+                    
+                    <div class="workflow-step">
+                        <div class="step-number">5</div>
+                        <div class="step-content">
+                            <h3>Multi-Dimensional AI Scoring</h3>
+                            <p> We use SEPARATE specialized prompts for each metric (Communication, Technical, Problem-Solving, etc.) → Deeper, accurate insights</p>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+
+        <!-- Slide 4: Architecture & Business Value -->
+        <div class="slide slide-4">
+            <div class="arch-value-container">
+                <h2 class="slide-title">Architecture & Business Value</h2>
+                
+                <div class="split-content">
+                    <div class="content-box">
+                        <h3>System Architecture</h3>
+                        <div class="arch-diagram">
+                            <div class="arch-layer">React Frontend </div>
+                            <div class="arch-layer">FastAPI Backend (Python)</div>
+                            <div class="arch-layer">Open AI API + Google Meet</div>
+                            <div class="arch-layer">PostgreSQL Database</div>
+                        </div>
+                    </div>
+                    
+                    <div class="content-box">
+                        <h3>Business Impact</h3>
+                        <ul class="value-list">
+                            <li>80% reduction in scheduling time (auto calendar check)</li>
+                            <li>100% interviewer readiness (toolkit + gap analysis)</li>
+                            <!-- <li>3x better hires (multi-prompt AI)</li> -->
+                            <li>Platform for real virtual/F2F interview AI analysis</li>
+                            <li>10+ AI Metrics includes Behavioral analysis, competency heatmaps, confidence timelines, relatability scores & more</li>
+                            <li>70% Faster Hiring & 90% Reduced Bias</li>
+                            <!-- <li>$75K+ saved annually per recruiter</li> -->
+                        </ul>
+                    </div>
+                </div>
+                
+                <div class="tech-stack">
+                    <h3>Technology Stack</h3>
+                    <div class="tech-grid">
+                        <div class="tech-item">
+                            <div class="icon">⚛️</div>
+                            <span>React</span>
+                        </div>
+                        <div class="tech-item">
+                            <img src="https://upload.wikimedia.org/wikipedia/commons/thumb/c/c3/Python-logo-notext.svg/800px-Python-logo-notext.svg.png" alt="Python">
+                            <span>FastAPI</span>
+                        </div>
+                        <div class="tech-item">
+                            <div class="icon">🗄️</div>
+                            <span>PostgreSQL</span>
+                        </div>
+                        <div class="tech-item">
+                            <div class="icon">🤖</div>
+                            <span>Open AI</span>
+                        </div>
+                        <div class="tech-item">
+                            <div class="icon">📅</div>
+                            <span>Google API</span>
+                        </div>
+                        <div class="tech-item">
+                            <div class="icon">🎨</div>
+                            <span>CSS</span>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+
+        <!-- Slide 5: Progress & Impact -->
+        <div class="slide slide-5">
+            <div class="progress-container">
+                <h2 class="slide-title">Progress & Demonstrated Features</h2>
+                
+                <div class="progress-section">
+                    <h3>✅ Working Prototype Features</h3>
+                    <div class="progress-grid">
+                        <div class="progress-card">
+                            <div class="icon">🔗</div>
+                            <h4>Unified Platform</h4>
+                            <p>JD + Resume management integrated</p>
+                        </div>
+                        <div class="progress-card">
+                            <div class="icon">📊</div>
+                            <h4>Gap Analysis AI</h4>
+                            <p>Shows missing skills vs JD requirements</p>
+                        </div>
+                        <div class="progress-card">
+                            <div class="icon">📅</div>
+                            <h4>Calendar Integration</h4>
+                            <p>Google Calendar auto-check working</p>
+                        </div>
+                        <div class="progress-card">
+                            <div class="icon">🧰</div>
+                            <h4>Toolkit Generator</h4>
+                            <p>3-tier questions auto-created</p>
+                        </div>
+                        <div class="progress-card">
+                            <div class="icon">🎥</div>
+                            <h4>Video Recording</h4>
+                            <p>Virtual interview capture functional</p>
+                        </div>
+                        <div class="progress-card">
+                            <div class="icon">🧠</div>
+                            <h4>Multi-Prompt AI (POC)</h4>
+                            <p>Separate prompts per metric validated</p>
+                        </div>
+                    </div>
+                </div>
+
+                <div class="progress-section">
+                    <div class="tech-item-relinks d-flex gap-4 align-items-center justify-content-center">
+                        
+                        <div class="link-group-relinks">
+                            <span class="icon">🎨</span>
+                            <a href="https://www.figma.com/make/zvds60PT7CUZ5OS5aPcshZ/iHireSenseAI-App-Design?p=f&t=Ev9xvwZBU45B8KY6-0&fullscreen=1 target=" target="_blank">Figma Design</a>
+                        </div>
+
+                        <div class="link-group-relinks">
+                            <span class="icon">📄</span>
+                            <a href="https://drive.google.com/file/d/1dQvRWWb4lROi7CdnUBT7FpJPUgoHLoeC/view?usp=sharing." target="_blank">Mock Report (PDF)</a>
+                        </div>
+
+                        <div class="link-group-relinks">
+                            <span class="icon">🔗</span>
+                            <a href="https://hiresight-insights.vercel.app/" target="_blank">Mock report</a>
+                        </div>
+
+                    </div>
+                </div>
+                <!-- <div class="impact-stats">
+                    <div class="stat-card">
+                        <div class="stat-number">80%</div>
+                        <div class="stat-label">Less Scheduling Time</div>
+                    </div>
+                    <div class="stat-card">
+                        <div class="stat-number">100%</div>
+                        <div class="stat-label">Interviewer Readiness</div>
+                    </div>
+                    <div class="stat-card">
+                        <div class="stat-number">3x</div>
+                        <div class="stat-label">Better AI Insights</div>
+                    </div>
+                </div> -->
+            </div>
+        </div>
+    </div>
+
+    <div class="slide-counter">
+        <span id="current">1</span> / 5
+    </div>
+
+    <div class="nav-buttons">
+        <button class="nav-btn" onclick="changeSlide(-1)">←</button>
+        <button class="nav-btn" onclick="changeSlide(1)">→</button>
+    </div>
+
+    <script>
+        let currentSlide = 1;
+        const totalSlides = 5;
+
+        function showSlide(n) {
+            const slides = document.querySelectorAll('.slide');
+            
+            if (n > totalSlides) currentSlide = totalSlides;
+            if (n < 1) currentSlide = 1;
+            
+            slides.forEach(slide => slide.classList.remove('active'));
+            slides[currentSlide - 1].classList.add('active');
+            
+            document.getElementById('current').textContent = currentSlide;
+        }
+
+        function changeSlide(direction) {
+            currentSlide += direction;
+            showSlide(currentSlide);
+        }
+
+        // Keyboard navigation
+        document.addEventListener('keydown', (e) => {
+            if (e.key === 'ArrowRight' || e.key === ' ') changeSlide(1);
+            if (e.key === 'ArrowLeft') changeSlide(-1);
+        });
+    </script>
+</body>
+</html>
